@@ -1,0 +1,184 @@
+// codigo de faces
+// 000 - U
+// 001 - D
+// 010 - L
+// 011 - R
+// 100 - F
+// 101 - B
+
+// codigo de sentido
+// 0 - horario
+// 1 - anti-horario
+
+// codigo de movimentos
+// [codigo de sentido] | [codigo de face]
+//                 000 | 0 -------------- 00 - 0000 U 
+//                 000 | 1 -------------- 01 - 0001 U' 
+//                 001 | 0 -------------- 02 - 0010 D 
+//                 001 | 1 -------------- 03 - 0011 D' 
+//                 010 | 0 -------------- 04 - 0100 L 
+//                 010 | 1 -------------- 05 - 0101 L' 
+//                 011 | 0 -------------- 06 - 0110 R 
+//                 011 | 1 -------------- 07 - 0111 R' 
+//                 100 | 0 -------------- 08 - 1000 F 
+//                 100 | 1 -------------- 09 - 1001 F'
+//                 101 | 0 -------------- 10 - 1010 B 
+//                 101 | 1 -------------- 11 - 1011 B' 
+
+
+// embaralhamento L B' R D F' U' B' U R2 F2 U2 B2 D2 R' B2 D2 L B2 L U2 
+
+#def embaralhamento 0
+#def UP     0 
+#def UP'    1 
+#def DOWN   2 
+#def DOWN'  3 
+#def LEFT   4 
+#def LEFT'  5 
+#def RIGHT  6 
+#def RIGHT' 7 
+#def FRONT  8 
+#def FRONT' 9 
+#def BACK   10 
+#def BACK'  11 
+
+ldi r1 0
+ldi r2 LEFT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK'
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 RIGHT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 DOWN
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 FRONT'
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 UP'
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK'
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 UP
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 RIGHT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 RIGHT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 FRONT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 FRONT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 UP
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 UP
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 DOWN
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 DOWN
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 RIGHT'
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 DOWN
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 DOWN
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 LEFT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 BACK
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 LEFT
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 UP
+str r1 r2 embaralhamento
+
+adi r1 1
+ldi r2 UP
+str r1 r2 embaralhamento
+
+ldi r3 1
+
+.loop
+  
+  lod r1 r2 embaralhamento
+  
+  cal .inverter-sentido
+
+  adi r1 -1
+  or r1 r1 r1
+  brh nq .loop
+
+  lod r1 r2 embaralhamento
+  cal .inverter-sentido
+
+jmp .exit
+ 
+.inverter-sentido
+  xor r3 r2 r2
+  str r1 r2 embaralhamento
+  ret
+
+.exit
+  hlt
